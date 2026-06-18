@@ -23,6 +23,7 @@ app.get('/short-polling', (req, res) => {
 
 // ----------------------------------
 // LONG POLLING
+//In long polling, you're essentially storing the response objects of requests that are waiting for something to happen.
 // ----------------------------------
 
 let waitingClients = [];
@@ -37,7 +38,7 @@ app.get('/long-polling', (req, res) => {
         res.json({
             message: "No updates"
         });
-    }, 3000);
+    }, 30000);
 
     req.on('close', () => {
         clearTimeout(timeout);
